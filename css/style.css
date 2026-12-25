@@ -821,3 +821,23 @@ footer {
     justify-content: center;
     white-space: nowrap;
 }
+
+/* Semantic H1 styling for the main heading on inner pages */
+h1.page-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    text-align: center;
+    position: relative;
+    font-weight: 700;
+}
+
+h1.page-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent);
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
