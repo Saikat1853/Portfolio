@@ -1,61 +1,154 @@
-# Personal Portfolio & Dynamic Admin Dashboard
+# Saikat Sarkar — Personal Portfolio
 
-A full-stack static portfolio website integrated with a real-time, lightweight admin panel powered by **Supabase**. Built for showcasing web/hardware projects, dynamic progress bars, blog articles, technical skills, and media assets.
+A responsive, dynamic personal portfolio website with a dedicated admin dashboard, powered by **Supabase**. The platform showcases my technical skills, projects, hardware builds, experience, and blog articles through a clean and interactive interface.
+
+🌐 **Live Website:** [https://saikatsarkar.com](https://saikatsarkar.com)
 
 ---
 
 ## 🚀 Features
 
 ### 🌐 Public Portfolio
-* **Interactive Hero Section**: Dynamic typewriter banner displaying core specialties.
-* **Live Project Progress**: Dedicated showcase card for active hardware/software builds with animated completion percentages.
-* **Featured Projects Grid**: Responsive 2x2 grid view for completed builds with tag filtering and full write-up modals.
-* **Dynamic About Page**: Modular background cards (Bio, Experience, Internships, Goals) and technical proficiency chips rendered live from Supabase.
-* **Blog Engine**: Dynamic post list with category tags and markdown write-up support.
-* **Light / Dark Mode**: Theme toggle with persistent `localStorage` preference.
 
-### ⚡ Admin Dashboard (`/admin/`)
-* **Secure Session Auth**: Protected dashboard route backed by Supabase Authentication.
-* **About Cards Manager**: Full CRUD control to add, edit, or delete custom sections with font-awesome icons.
-* **Skill Level Manager**: Dynamic controls for technical skills with proficiency level dropdowns (`Beginner`, `Intermediate`, `Advanced`, `Expert`).
-* **Active Progress Controller**: Adjust progress percentages or mark builds as active in real-time.
-* **Media Library & Conversion**: Upload directly to Supabase Storage, copy image URLs, rename files, or auto-convert images to `.webp`.
-* **Database Backup / Restore**: Export entire project and blog schema to JSON for local data redundancy.
-* **Custom UI Modals**: Native browser popups replaced with custom-designed delete and edit dialogs.
+- **Interactive Hero Section:** Dynamic typewriter animation highlighting core technical interests and specialties.
+- **About Page:** Dynamic biography, experience, internships, goals, and technical proficiency sections.
+- **Project Showcase:** Responsive project grid with category tags, detailed project descriptions, and interactive modals.
+- **Live Project Progress:** Displays ongoing hardware and software projects with animated completion percentages.
+- **Blog Engine:** Dynamic blog listing with category tags and Markdown-supported articles.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Light and Dark Mode:** Theme switching with preferences persisted through `localStorage`.
+- **Contact Page:** Dedicated page for professional enquiries.
+
+### ⚡ Admin Dashboard
+
+Accessible through `/admin/`.
+
+- **Secure Authentication:** Supabase Authentication with protected dashboard access.
+- **About Cards Manager:** Create, edit, and delete dynamic content sections.
+- **Skill Manager:** Manage technical skills and proficiency levels:
+  - Beginner
+  - Intermediate
+  - Advanced
+  - Expert
+- **Project Progress Controller:** Update project completion percentages and active project status.
+- **Media Library:** Upload and manage media through Supabase Storage.
+- **Image Conversion:** Convert supported images to WebP format.
+- **Database Backup and Restore:** Export project and blog data as JSON for backup and recovery.
+- **Custom Dialogues:** Designed edit and delete modals instead of default browser popups.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-* **Frontend**: HTML5, CSS3, JavaScript (Vanilla ES6+), FontAwesome v6
-* **Database & Auth**: Supabase (PostgreSQL, Row Level Security)
-* **Storage**: Supabase Bucket (`portfolio-media`)
-* **Parsers**: `marked.js` for Markdown-to-HTML rendering
-* **Hosting**: GitHub Pages
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript (Vanilla ES6+) |
+| UI Icons | Font Awesome 6 |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
+| Database Security | Row Level Security (RLS) |
+| File Storage | Supabase Storage |
+| Markdown Rendering | Marked.js |
+| Hosting | GitHub Pages |
+| Domain | saikatsarkar.com |
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 my-portfolio/
-├── index.html              # Homepage & Hero typewriter
-├── about.html              # Dynamic Bio, Cards & Skills
-├── projects.html           # Active Progress & Completed Projects Grid
-├── blog.html               # Blog listing page
-├── contact.html            # Contact form page
+│
+├── index.html
+├── about/
+│   └── index.html
+├── projects/
+│   └── index.html
+├── blog/
+│   └── index.html
+├── contact/
+│   └── index.html
+│
 ├── css/
-│   ├── style.css           # Global layout & theme variables
-│   └── responsive.css      # Mobile & tablet breakpoints
+│   ├── style.css
+│   └── responsive.css
+│
 ├── js/
-│   └── main.js             # Public site logic & Supabase fetchers
-├── assets/                 # Resume PDF & static icons
-└── admin/
-    ├── index.html          # Admin Login Portal
-    ├── dashboard.html      # Central Control Panel
-    ├── css/
-    │   └── admin.css       # Admin dashboard styles
-    └── js/
-        ├── app.js          # Admin CRUD logic & Modal controls
-        ├── auth.js         # Authentication session guard
-        └── supabase.js     # Supabase client initialization
+│   └── main.js
+│
+├── assets/
+│   └── ...
+│
+├── admin/
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── css/
+│   │   └── admin.css
+│   └── js/
+│       ├── app.js
+│       ├── auth.js
+│       └── supabase.js
+│
+├── sitemap.xml
+├── robots.txt
+├── 404.html
+├── CNAME
+├── .nojekyll
+└── README.md
+```
+
+---
+
+## 🔗 Website Pages
+
+| Page | URL |
+|---|---|
+| Home | [saikatsarkar.com](https://saikatsarkar.com/) |
+| About | [saikatsarkar.com/about/](https://saikatsarkar.com/about/) |
+| Projects | [saikatsarkar.com/projects/](https://saikatsarkar.com/projects/) |
+| Blog | [saikatsarkar.com/blog/](https://saikatsarkar.com/blog/) |
+| Contact | [saikatsarkar.com/contact/](https://saikatsarkar.com/contact/) |
+| Admin | [saikatsarkar.com/admin/](https://saikatsarkar.com/admin/) |
+
+---
+
+## 🔐 Backend and Security
+
+The website uses Supabase for dynamic content management.
+
+- PostgreSQL stores portfolio content, projects, skills, and blog data.
+- Supabase Authentication manages administrator login sessions.
+- Row Level Security (RLS) policies help protect database operations.
+- Supabase Storage manages uploaded media assets.
+
+**Security note:** Never expose Supabase service-role keys or other privileged credentials in public frontend code. Use the public anon/publishable key with appropriately configured RLS policies.
+
+---
+
+## 📈 SEO and Deployment
+
+The portfolio is hosted using GitHub Pages and connected to a custom domain.
+
+SEO-related configuration includes:
+
+- Custom domain with HTTPS.
+- Clean, search-friendly URLs.
+- Page-specific metadata.
+- XML sitemap.
+- `robots.txt`.
+- Custom 404 page.
+- Google Search Console verification and indexing monitoring.
+
+---
+
+## 📬 Contact
+
+**Saikat Sarkar**
+
+- Website: [https://saikatsarkar.com](https://saikatsarkar.com)
+- Email: [hello@saikatsarkar.com](mailto:hello@saikatsarkar.com)
+- GitHub: [https://github.com/Saikat1853](https://github.com/Saikat1853)
+
+---
+
+*Designed and developed by Saikat Sarkar.*
