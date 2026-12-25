@@ -121,7 +121,6 @@ The website uses Supabase for dynamic content management.
 - Row Level Security (RLS) policies help protect database operations.
 - Supabase Storage manages uploaded media assets.
 
-**Security note:** Never expose Supabase service-role keys or other privileged credentials in public frontend code. Use the public anon/publishable key with appropriately configured RLS policies.
 
 ---
 
