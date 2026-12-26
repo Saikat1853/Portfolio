@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let mediaList = [];
     let editingProjectId = null;
     let editingBlogId = null;
+    let blogEditorDirty = false;
     let editingCertId = null;
     let pendingDeleteAction = null;
 
@@ -124,6 +125,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function insertAtCursor(textarea, text) {
         if (!textarea) return;
+        if (textarea.isContentEditable) {
+            textarea.focus();
+            document.execCommand('insertHTML', false, text);
+            return;
+        }
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;
         const val = textarea.value;
@@ -142,9 +148,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('insert-blog-img-btn')?.addEventListener('click', () => {
         const url = document.getElementById('blog-media-select').value;
-        const textarea = document.getElementById('blog-content');
+        const textarea = document.getElementById('blog-editor');
         if (!url) return showToast('Please select an image from the dropdown', 'error');
-        insertAtCursor(textarea, `\n<img src="${url}" alt="Blog Image">\n`);
+        const alt = window.prompt('Image alternative text:', 'Blog image') || 'Blog image';
+        const caption = window.prompt('Optional image caption:', '');
+        insertAtCursor(textarea, `<figure><img src="${url}" alt="${alt.replace(/"/g, '&quot;')}">${caption ? `<figcaption>${caption.replace(/</g, '&lt;')}</figcaption>` : ''}</figure>`);
         showToast('Image tag inserted!');
     });
 
@@ -551,11 +559,73 @@ document.addEventListener('DOMContentLoaded', () => {
     const openBlogBtn = document.getElementById('open-blog-modal-btn');
     const closeBlogBtn = document.getElementById('close-blog-modal');
     const blogForm = document.getElementById('blog-form');
+    const blogEditor = document.getElementById('blog-editor');
+    const blogContent = document.getElementById('blog-content');
+    const blogSaveState = document.getElementById('blog-save-state');
+    const blogSlug = document.getElementById('blog-slug');
+    const blogStatus = document.getElementById('blog-status');
+
+    function syncBlogEditor() {
+        if (!blogEditor || !blogContent) return;
+        blogContent.value = blogEditor.innerHTML.trim();
+        const text = blogEditor.innerText.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        document.getElementById('blog-word-count').textContent = `${words} words`;
+        document.getElementById('blog-reading-time').textContent = `${Math.max(1, Math.ceil(words / 200))} min read`;
+        if (blogSaveState) blogSaveState.textContent = 'Unsaved changes';
+        blogEditorDirty = true;
+    }
+    document.querySelectorAll('#blog-editor-toolbar [data-command]').forEach(button => button.addEventListener('click', () => {
+        blogEditor?.focus();
+        if (button.dataset.command === 'createLink') {
+            const url = window.prompt('Enter URL');
+            if (url) document.execCommand('createLink', false, url);
+        } else document.execCommand(button.dataset.command, false, button.dataset.value || null);
+        syncBlogEditor();
+    }));
+    document.getElementById('blog-editor-undo')?.addEventListener('click', () => { document.execCommand('undo'); syncBlogEditor(); });
+    document.getElementById('blog-editor-redo')?.addEventListener('click', () => { document.execCommand('redo'); syncBlogEditor(); });
+    blogEditor?.addEventListener('input', syncBlogEditor);
+    function updateToolbarState() {
+        document.querySelectorAll('#blog-editor-toolbar [data-command]').forEach(button => {
+            const active = ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList'].includes(button.dataset.command) && document.queryCommandState(button.dataset.command);
+            button.classList.toggle('is-active', active);
+        });
+    }
+    document.addEventListener('selectionchange', updateToolbarState);
+    document.getElementById('blog-title')?.addEventListener('input', () => { if (!editingBlogId || !blogSlug.value) blogSlug.value = document.getElementById('blog-title').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''); });
+    document.getElementById('blog-editor-fullscreen')?.addEventListener('click', event => {
+        const editorShell = document.querySelector('.rich-editor');
+        editorShell?.classList.toggle('editor-fullscreen');
+        const icon = event.currentTarget.querySelector('i');
+        if (icon) icon.className = editorShell?.classList.contains('editor-fullscreen') ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+        event.currentTarget.title = editorShell?.classList.contains('editor-fullscreen') ? 'Exit fullscreen' : 'Fullscreen writing mode';
+    });
+    document.getElementById('blog-editor-image')?.addEventListener('click', () => document.getElementById('insert-blog-img-btn')?.click());
+    blogEditor?.addEventListener('click', event => {
+        if (event.target.tagName !== 'IMG') return;
+        const image = event.target;
+        const width = window.prompt('Image width (for example 70% or 420px):', image.style.width || '100%');
+        if (width) image.style.width = width;
+        const alignment = window.prompt('Image alignment: left, center, or right', image.parentElement?.style.textAlign || 'center');
+        if (['left', 'center', 'right'].includes(alignment)) image.parentElement.style.textAlign = alignment;
+        syncBlogEditor();
+    });
+    document.getElementById('preview-blog-btn')?.addEventListener('click', () => {
+        syncBlogEditor();
+        previewBody.innerHTML = `<article class="modal-article"><h2>${document.getElementById('blog-title').value || 'Preview'}</h2><p>${document.getElementById('blog-excerpt').value}</p><div class="article-content">${blogContent.value}</div></article>`;
+        previewModal?.classList.add('show');
+    });
 
     if (openBlogBtn) {
         openBlogBtn.addEventListener('click', () => {
             editingBlogId = null;
             if (blogForm) blogForm.reset();
+            if (blogEditor) blogEditor.innerHTML = '';
+            if (blogSlug) blogSlug.value = '';
+            if (blogStatus) blogStatus.value = 'published';
+            if (blogEditor) { blogEditor.innerHTML = ''; syncBlogEditor(); if (blogSaveState) blogSaveState.textContent = 'No unsaved changes'; }
+            blogEditorDirty = false;
             const modalTitle = blogModal.querySelector('h3');
             if (modalTitle) modalTitle.textContent = 'Add New Blog Post';
             populateMediaDropdowns();
@@ -570,10 +640,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = document.getElementById('blog-title').value.trim();
             const category = document.getElementById('blog-category').value.trim();
             const excerpt = document.getElementById('blog-excerpt').value.trim();
-            const content = document.getElementById('blog-content').value.trim();
-            const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            syncBlogEditor();
+            const content = blogContent.value.trim();
+            const slug = blogSlug.value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
-            const payload = { title, slug, category, excerpt, content };
+            const { data: duplicate } = await window.supabaseClient.from('blogs').select('id').eq('slug', slug).maybeSingle();
+            if (duplicate && String(duplicate.id) !== String(editingBlogId)) return showToast('That slug is already in use.', 'error');
+
+            const payload = { title, slug, category, excerpt, content, status: blogStatus.value };
 
             let result;
             if (editingBlogId) {
@@ -585,6 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (result.error) {
                 showToast(result.error.message, 'error');
             } else {
+                blogEditorDirty = false;
                 showToast(editingBlogId ? 'Blog updated!' : 'Blog article published!');
                 blogModal?.classList.remove('show');
                 blogForm.reset();
@@ -602,7 +677,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('blog-title').value = b.title || '';
         document.getElementById('blog-category').value = b.category || '';
         document.getElementById('blog-excerpt').value = b.excerpt || '';
-        document.getElementById('blog-content').value = b.content || '';
+        blogSlug.value = b.slug || '';
+        blogStatus.value = b.status || 'published';
+        blogEditor.innerHTML = b.content || '';
+        blogEditorDirty = false;
+        syncBlogEditor();
 
         const modalTitle = blogModal.querySelector('h3');
         if (modalTitle) modalTitle.textContent = 'Edit Blog Post';
@@ -619,6 +698,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    window.addEventListener('beforeunload', (event) => {
+        if (blogEditorDirty) { event.preventDefault(); event.returnValue = ''; }
+    });
+
     // 11. FETCH DATA TABLES
     async function fetchProjects() {
         if (!window.supabaseClient) return;
@@ -626,7 +709,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (error) return showToast(error.message, 'error');
 
         const countEl = document.getElementById('stat-projects-count');
-        if (countEl) countEl.textContent = data.length;
+        if (countEl) countEl.textContent = data.filter(b => !b.status || b.status === 'published').length;
 
         const tbody = document.getElementById('projects-table-body');
         if (tbody) {
@@ -659,10 +742,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tbody = document.getElementById('blogs-table-body');
         if (tbody) {
-            tbody.innerHTML = data.length === 0 ? `<tr><td colspan="4" style="text-align:center;">No blog posts found.</td></tr>` : data.map(b => `
+            tbody.innerHTML = data.length === 0 ? `<tr><td colspan="5" style="text-align:center;">No blog posts found.</td></tr>` : data.map(b => `
                 <tr>
                     <td><strong>${b.title}</strong></td>
                     <td>${b.category || 'General'}</td>
+                    <td><span class="tag ${b.status === 'draft' ? 'draft-status' : ''}">${b.status || 'published'}</span></td>
                     <td>${formatDate(b.created_at)}</td>
                     <td>
                         <div style="display:flex; gap:6px;">

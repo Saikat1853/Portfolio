@@ -151,4 +151,24 @@ The public site now uses a centralized Midnight Aurora / Royal Indigo and Cyan d
 
 Primary action buttons use a shared cyan/indigo hover glow: this applies to the homepage View Projects action and the contact page Send Message action.
 
+Phase 1 of the blog platform upgrade adds client-side sorting, category filtering, debounced search, reset/empty states, persistent grid/list view preference, and estimated reading time to `/blog/`. Published rows are selected from the existing `blogs` query; no schema or RLS changes were made. Modal reading remains temporarily in place until the dedicated article reader phase is implemented and approved.
+
+Phase 2 adds `/blog/article/?slug=...`, which loads a published article by slug from Supabase, handles missing/invalid/unavailable articles, renders a dedicated readable article layout, updates title/description/Open Graph metadata, and provides a Back to Blogs link. Blog cards now navigate to this route and the listing modal has been removed. Dynamic metadata remains subject to JavaScript crawler limitations.
+
+Phase 3 adds a native contenteditable rich-text editor to the admin blog form with a custom accessible toolbar for bold, italic, underline, strike-through, paragraphs, headings, lists, blockquotes, links, clear formatting, undo/redo, word count, and estimated reading time. The editor saves semantic HTML into the existing `blogs.content` field and reuses the existing media picker. A native editor was chosen over adding a CDN editor/build dependency to keep the no-build vanilla architecture and existing admin bundle unchanged.
+
+Phase 3 also includes editable slug generation, draft/published status selection, duplicate-slug checking, live preview, and fullscreen writing mode. These use existing `slug`/`status` fields and do not apply schema or policy changes.
+
+The editor also prompts for alt text and an optional caption when inserting a Media Library image, and warns before leaving with unsaved editor changes.
+
+Phase 4 publishing management now displays draft/published status in the admin blog table and counts only published (plus legacy statusless) records in the dashboard blog statistic. The editor writes the existing `status` field and public queries exclude drafts; no RLS or schema changes were applied.
+
+Phase 5 adds dynamic article canonical metadata, BlogPosting JSON-LD, lazy/async loading for article images, and optional GA4 events for article views, searches, category filters, and grid/list changes. It reuses the existing `gtag` installation and does not add another tag or automatic page-view call. Dynamic metadata remains limited by JavaScript execution support in crawlers and social scrapers.
+
+Admin destructive actions now share a red icon, border, hover, and confirmation-button treatment through `admin/css/admin.css`, covering delete actions across content, blogs, projects, skills, certificates, and media.
+
+Phase 6 static verification completed for JavaScript syntax and Git whitespace. The article template now includes the existing GA4 tag and changes its initial noindex state to index/follow only after a published article loads; missing/unpublished results remain noindex.
+
+Editor toolbar state is synchronized with the current selection, including bold, italic, underline, strike-through, bulleted and numbered lists. Fullscreen toggles its expand/compress icon and keeps the image insertion control visible. Clicking an inserted image offers width and left/center/right alignment controls; images remain responsive and resizable within the editor.
+
 Resolve these by inspecting the checked-out repository and, when authorized, the relevant provider dashboards. Do not put credentials or secrets in these documentation files.

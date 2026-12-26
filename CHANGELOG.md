@@ -21,6 +21,43 @@ This file records progress reconstructed from ChatGPT discussions. Entries are n
 ## 2026-12-26 — Primary button hover glow
 - Added a consistent blue/cyan glow and subtle lift effect on hover for the homepage `View Projects` button and contact `Send Message` button through the shared stylesheet.
 
+## 2026-12-26 — Blog platform Phase 1: listing controls
+- Added newest/oldest sorting, category filtering, debounced title/excerpt/category search, clear/reset controls, empty results messaging, and persistent grid/list view selection to the public blog listing.
+- Added estimated reading time and keyboard-focusable article cards while preserving the existing modal reader for the next phase.
+- No database schema, RLS policy, or existing blog content was changed.
+
+## 2026-12-26 — Blog platform Phase 2: dedicated article reader
+- Added `blog/article/index.html` and `js/article.js` for slug-based published article URLs.
+- Added readable article styling, loading/not-found states, dynamic document metadata, and Back to Blogs navigation.
+- Routed blog cards to the dedicated reader and removed the listing modal.
+- No database schema or policy changes were made.
+
+## 2026-12-26 — Blog platform Phase 3: admin rich-text editor
+- Replaced the blog content textarea with a native contenteditable editor and custom toolbar.
+- Added semantic formatting controls, media-library insertion compatibility, word count, reading time, and unsaved-change status.
+- Preserved the existing Supabase `blogs.content` field and admin authentication; no schema or policy changes were made.
+- Added editable slug/status controls, duplicate-slug validation, live preview, and fullscreen writing mode.
+- Added image alt-text/caption prompts and an unsaved-changes browser warning.
+- Added active toolbar states, fullscreen expand/compress icon switching, a dedicated image tool, and image width/alignment controls. List buttons use the browser's `insertUnorderedList`/`insertOrderedList` commands.
+
+## 2026-12-26 — Blog platform Phase 4: publishing management
+- Added draft/published status visibility to the admin blog table.
+- Updated the dashboard blog count to count published and legacy statusless records only.
+- Preserved existing Supabase authorization and made no schema or RLS changes.
+
+## 2026-12-26 — Blog platform Phase 5: SEO, analytics and performance
+- Added dynamic canonical URL, BlogPosting JSON-LD, and article metadata updates to the dedicated reader.
+- Added lazy/async loading for article images.
+- Added optional GA4 events for article views, searches, category filters, and view-mode changes using the existing `gtag` function.
+
+## 2026-12-26 — Admin destructive action styling
+- Standardized delete icons, delete buttons, and the confirmation Delete action with a red destructive color and hover treatment across the admin dashboard.
+
+## 2026-12-26 — Phase 6 static verification
+- Passed JavaScript syntax checks for public and admin scripts and `git diff --check`.
+- Added the existing GA4 tag to the article template and corrected dynamic robots behavior for valid published articles.
+- Browser-authenticated workflow, responsive visual checks, live Supabase policy verification, and real-time analytics verification remain manual checks.
+
 ## 2026-12-25 — Domain and website updates
 - User reported domain synchronisation and website changes were live.
 - `saikatsarkar.com` was being used for the Hostinger business mailbox `hello@saikatsarkar.com`.

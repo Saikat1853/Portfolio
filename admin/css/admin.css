@@ -114,6 +114,40 @@
     color: var(--text-primary);
 }
 
+/* Destructive actions use a consistent red treatment throughout the dashboard. */
+button:has(.fa-trash), .delete-action {
+    color: #dc2626 !important;
+    border-color: rgba(220, 38, 38, 0.45) !important;
+}
+button:has(.fa-trash):hover, .delete-action:hover {
+    color: #fff !important;
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+}
+#confirm-delete-btn {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #fff !important;
+}
+#confirm-delete-btn:hover {
+    background: #b91c1c !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+}
+
+.editor-toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.editor-toolbar button { min-width: 32px; height: 32px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; }
+.editor-toolbar button:hover, .editor-toolbar button:focus-visible { color: var(--accent); border-color: var(--accent); }
+.editor-toolbar button.is-active { color: var(--accent); background: var(--accent-light); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.admin-editor { min-height: 260px; padding: 16px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 0 0 var(--radius) var(--radius); color: var(--text-primary); line-height: 1.7; outline: none; }
+.admin-editor img { max-width: 100%; height: auto; cursor: pointer; resize: both; overflow: auto; }
+.admin-editor figure { margin: 1rem 0; }
+.admin-editor figcaption { color: var(--text-secondary); font-size: 0.85rem; text-align: center; }
+.admin-editor:empty::before { content: attr(data-placeholder); color: var(--text-secondary); }
+.editor-stats { display: flex; gap: 1rem; color: var(--text-secondary); font-size: 0.8rem; padding-top: 6px; }
+.editor-fullscreen { position: fixed; inset: 20px; z-index: 2500; background: var(--bg-secondary); padding: 1rem; overflow: auto; }
+
 /* Toast Notifications */
 #toast-container {
     position: fixed;

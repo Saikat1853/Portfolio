@@ -97,6 +97,21 @@
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" id="blog-search" placeholder="Search articles...">
+                    <button type="button" id="clear-blog-search" class="blog-clear" aria-label="Clear search" hidden>&times;</button>
+                </div>
+                <div class="blog-filter-row">
+                    <select id="blog-category-filter" aria-label="Filter by category">
+                        <option value="">All categories</option>
+                    </select>
+                    <select id="blog-sort" aria-label="Sort articles">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                    </select>
+                    <div class="blog-view-toggle" role="group" aria-label="Blog view">
+                        <button type="button" class="view-toggle active" data-view="grid" aria-label="Grid view"><i class="fa-solid fa-table-cells-large"></i></button>
+                        <button type="button" class="view-toggle" data-view="list" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+                    </div>
+                    <button type="button" id="reset-blog-filters" class="btn btn-secondary blog-reset">Reset</button>
                 </div>
             </div>
 
@@ -136,15 +151,7 @@
             </div>
         </section>
 
-        <!-- Blog Article Modal -->
-        <div id="blog-modal" class="modal">
-            <div class="modal-content">
-                <button class="close-modal" id="close-blog-modal" aria-label="Close modal">&times;</button>
-                <div id="blog-modal-body">
-                    <!-- Dynamic blog article loaded via JS -->
-                </div>
-            </div>
-        </div>
+        <div id="blog-empty" class="blog-empty" hidden></div>
     </main>
 
     <footer>
