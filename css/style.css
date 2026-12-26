@@ -2,28 +2,21 @@
    1. VARIABLES & DESIGN SYSTEM (Minimalist Light & Light Blue Default)
    ========================================================================== */
 :root {
-    /* Default Theme: Light & Minimalist */
-    --bg-primary: #f8fafc;
-    /* Off-white canvas */
+    --bg-primary: #f5f7ff;
     --bg-secondary: #ffffff;
-    /* Pure white cards/containers */
-    --bg-nav: rgba(255, 255, 255, 0.85);
-
-    --text-primary: #0f172a;
-    /* Deep slate for high contrast */
-    --text-secondary: #64748b;
-    /* Subtile muted gray */
-
-    --accent: #0284c7;
-    /* Ocean / Light Blue highlight */
-    --accent-light: #e0f2fe;
-    /* Soft blue badge fill */
-    --accent-hover: #0369a1;
-    /* Darker blue hover */
-
-    --border-color: #e2e8f0;
-    /* Subtle border */
-    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    --bg-card: #ffffff;
+    --bg-elevated: #f8faff;
+    --bg-nav: rgba(255, 255, 255, 0.78);
+    --text-primary: #172033;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #0891b2;
+    --accent-secondary: #6366f1;
+    --accent-violet: #8b5cf6;
+    --accent-light: #e0f7ff;
+    --accent-hover: #6366f1;
+    --border-color: #dce3f2;
+    --shadow: 0 12px 32px -16px rgba(49, 46, 129, 0.28);
 
     --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --max-width: 1000px;
@@ -34,19 +27,21 @@
 
 /* Dark Theme Overrides */
 [data-theme="dark"] {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-nav: rgba(15, 23, 42, 0.85);
-
+    --bg-primary: #050b1a;
+    --bg-secondary: #0b1530;
+    --bg-card: #101d38;
+    --bg-elevated: #172443;
+    --bg-nav: rgba(18, 18, 61, 0.78);
     --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-
-    --accent: #38bdf8;
-    --accent-light: rgba(56, 189, 248, 0.15);
-    --accent-hover: #0284c7;
-
-    --border-color: #334155;
-    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #22d3ee;
+    --accent-secondary: #6366f1;
+    --accent-violet: #a78bfa;
+    --accent-light: rgba(34, 211, 238, 0.14);
+    --accent-hover: #a78bfa;
+    --border-color: #263759;
+    --shadow: 0 14px 36px -18px rgba(34, 211, 238, 0.28);
 }
 
 /* ==========================================================================
@@ -64,6 +59,7 @@ html {
 
 body {
     background-color: var(--bg-primary);
+    background-image: radial-gradient(ellipse at 8% 8%, rgba(34, 211, 238, 0.12), transparent 32%), radial-gradient(ellipse at 92% 82%, rgba(99, 102, 241, 0.14), transparent 34%);
     color: var(--text-primary);
     font-family: var(--font-main);
     line-height: 1.6;
@@ -115,7 +111,11 @@ h2::after {
     height: var(--header-height);
     background-color: var(--bg-nav);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color);
+    border: 1px solid rgba(99, 102, 241, 0.55);
+    border-radius: 18px;
+    width: calc(100% - 8%);
+    left: 4%;
+    top: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -155,6 +155,8 @@ h2::after {
 .nav-menu a.active {
     color: var(--accent);
 }
+
+.nav-menu a.active { border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
 
 /* Theme Toggle Button */
 .theme-btn {
@@ -210,7 +212,7 @@ h2::after {
     height: 280px;
     border-radius: 50%;
     padding: 8px;
-    background: linear-gradient(135deg, var(--accent), transparent);
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--accent-violet));
     box-shadow: var(--shadow);
 }
 
@@ -256,7 +258,10 @@ h2::after {
 }
 
 .highlight {
-    color: var(--accent);
+    background: linear-gradient(100deg, var(--accent), var(--accent-secondary), var(--accent-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .tagline {
@@ -283,17 +288,21 @@ h2::after {
 }
 
 .btn-primary {
-    background-color: var(--accent);
-    color: #ffffff;
+    background: linear-gradient(110deg, var(--accent), var(--accent-secondary), var(--accent-violet));
+    color: #061225;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 8px 22px -14px var(--accent-secondary);
 }
 
 .btn-primary:hover {
-    background-color: var(--accent-hover);
+    background: linear-gradient(110deg, var(--accent-secondary), var(--accent-violet));
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.55), 0 0 30px rgba(99, 102, 241, 0.42);
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-secondary);
+    background-color: color-mix(in srgb, var(--bg-secondary) 75%, transparent);
     color: var(--text-primary);
 }
 
@@ -399,7 +408,7 @@ h2::after {
     width: 100%;
     padding: 12px;
     background-color: var(--bg-secondary);
-    border: 1px solid #9c9cb6;
+    border: 1px solid var(--border-color);
     border-radius: var(--radius);
     color: var(--text-primary);
     font-family: inherit;
@@ -431,12 +440,15 @@ h2::after {
     display: inline-flex;
     align-items: center;
     gap: 0px;
-    background-color: var(--accent);
-    color: #ffffff;
+    background: linear-gradient(110deg, var(--accent), var(--accent-secondary), var(--accent-violet));
+    color: #061225;
+    border: 1px solid rgba(34, 211, 238, 0.45);
 }
 
 .btn-submit:hover {
-    background-color: var(--accent-hover);
+    background: linear-gradient(110deg, var(--accent-secondary), var(--accent-violet));
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.55), 0 0 30px rgba(99, 102, 241, 0.42);
+    transform: translateY(-1px);
 }
 
 footer {
@@ -471,7 +483,7 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(5, 11, 26, 0.72);
     backdrop-filter: blur(6px);
     z-index: 2000;
     justify-content: center;
@@ -695,6 +707,12 @@ footer {
     display: inline-block;
     color: var(--accent);
     animation: blink 0.7s infinite;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
