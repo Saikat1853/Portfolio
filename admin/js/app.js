@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('insert-proj-img-btn')?.addEventListener('click', () => {
         const url = document.getElementById('proj-media-select').value;
-        const textarea = document.getElementById('proj-content');
+        const textarea = document.getElementById('proj-content-editor');
         if (!url) return showToast('Please select an image from the dropdown', 'error');
         insertAtCursor(textarea, `\n<img src="${url}" alt="Project Image">\n`);
         showToast('Image tag inserted!');
@@ -479,6 +479,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         openProjBtn.addEventListener('click', () => {
             editingProjectId = null;
             if (projectForm) projectForm.reset();
+            document.getElementById('proj-content-editor').innerHTML = '';
             const modalTitle = projectModal.querySelector('h3');
             if (modalTitle) modalTitle.textContent = 'Add New Project';
             document.getElementById('progress-input-group').style.display = 'none';
@@ -499,8 +500,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             const title = document.getElementById('proj-title').value.trim();
             const tags = document.getElementById('proj-tags').value.split(',').map(t => t.trim());
             const description = document.getElementById('proj-desc').value.trim();
+            const editor = document.getElementById('proj-content-editor');
+            if (editor) document.getElementById('proj-content').value = editor.innerHTML.trim();
             const content = document.getElementById('proj-content').value.trim();
             const repoUrl = document.getElementById('proj-repo').value.trim();
+            const demoUrl = document.getElementById('proj-demo')?.value.trim() || '';
+            for (const value of [repoUrl, demoUrl]) { if (value && !/^https?:\/\//i.test(value)) return showToast('URLs must use http:// or https://', 'error'); }
             const isActive = document.getElementById('proj-is-active')?.checked || false;
             const progressVal = parseInt(document.getElementById('proj-progress')?.value) || 100;
 
@@ -510,6 +515,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 description,
                 content: content || description,
                 repo_url: repoUrl,
+                live_demo_url: demoUrl,
                 is_active_build: isActive,
                 progress: isActive ? progressVal : 100
             };
@@ -533,6 +539,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    document.querySelectorAll('[data-proj-command]').forEach(button => button.addEventListener('click', () => {
+        const editor = document.getElementById('proj-content-editor'); editor?.focus();
+        const command = button.dataset.projCommand;
+        if (command === 'createLink') { const url = prompt('Enter URL'); if (url) document.execCommand(command, false, url); }
+        else if (command === 'formatBlock') document.execCommand(command, false, `<${button.dataset.projValue}>`);
+        else document.execCommand(command, false, null);
+        if (editor) document.getElementById('proj-content').value = editor.innerHTML;
+    }));
+    document.getElementById('proj-content-editor')?.addEventListener('input', e => { document.getElementById('proj-content').value = e.currentTarget.innerHTML; });
+    document.getElementById('project-editor-image')?.addEventListener('click', () => document.getElementById('insert-proj-img-btn')?.click());
+    document.getElementById('project-editor-fullscreen')?.addEventListener('click', event => { const shell = document.querySelector('.project-rich-editor'); shell?.classList.toggle('editor-fullscreen'); const icon = event.currentTarget.querySelector('i'); if (icon) icon.className = shell?.classList.contains('editor-fullscreen') ? 'fa-solid fa-compress' : 'fa-solid fa-expand'; });
+
     window.editProject = async function (id) {
         const { data: p, error } = await window.supabaseClient.from('projects').select('*').eq('id', id).single();
         if (error || !p) return showToast('Error loading project details', 'error');
@@ -542,7 +560,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('proj-tags').value = (p.tags || []).join(', ');
         document.getElementById('proj-desc').value = p.description || '';
         document.getElementById('proj-content').value = p.content || '';
+        document.getElementById('proj-content-editor').innerHTML = p.content || '';
         document.getElementById('proj-repo').value = p.repo_url || '';
+        if (document.getElementById('proj-demo')) document.getElementById('proj-demo').value = p.live_demo_url || '';
 
         const isActive = p.is_active_build || false;
         document.getElementById('proj-is-active').checked = isActive;

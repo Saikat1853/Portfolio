@@ -317,10 +317,21 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 1rem;">
-                    <textarea id="proj-content" placeholder="Full Article / Writeup (HTML / Text)" rows="8" class="admin-input" style="width: 100%;"></textarea>
+                    <div class="rich-editor project-rich-editor">
+                    <div class="editor-toolbar project-editor-toolbar" role="toolbar" aria-label="Project formatting">
+                        <button type="button" data-proj-command="bold"><i class="fa-solid fa-bold"></i></button><button type="button" data-proj-command="italic"><i class="fa-solid fa-italic"></i></button><button type="button" data-proj-command="underline"><i class="fa-solid fa-underline"></i></button><button type="button" data-proj-command="strikeThrough"><i class="fa-solid fa-strikethrough"></i></button>
+                        <button type="button" data-proj-command="formatBlock" data-proj-value="p">P</button><button type="button" data-proj-command="formatBlock" data-proj-value="h2">H2</button><button type="button" data-proj-command="formatBlock" data-proj-value="h3">H3</button><button type="button" data-proj-command="insertUnorderedList"><i class="fa-solid fa-list"></i></button><button type="button" data-proj-command="insertOrderedList">1.</button><button type="button" data-proj-command="formatBlock" data-proj-value="blockquote"><i class="fa-solid fa-quote-left"></i></button>
+                        <button type="button" data-proj-command="createLink"><i class="fa-solid fa-link"></i></button><button type="button" data-proj-command="removeFormat"><i class="fa-solid fa-eraser"></i></button><button type="button" id="project-editor-image"><i class="fa-solid fa-image"></i></button><button type="button" data-proj-command="undo"><i class="fa-solid fa-rotate-left"></i></button><button type="button" data-proj-command="redo"><i class="fa-solid fa-rotate-right"></i></button><button type="button" id="project-editor-fullscreen"><i class="fa-solid fa-expand"></i></button>
+                    </div>
+                    <div id="proj-content-editor" class="admin-editor" contenteditable="true" data-placeholder="Write the project details here..."></div>
+                    </div>
+                    <textarea id="proj-content" hidden></textarea>
                 </div>
                 <div class="form-group" style="margin-bottom: 1rem;">
                     <input type="url" id="proj-repo" placeholder="GitHub Repository URL" class="admin-input" style="width: 100%;">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <input type="url" id="proj-demo" placeholder="Live Demo URL (optional)" class="admin-input" style="width: 100%;">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 1.2rem; background: var(--bg-primary); padding: 12px; border-radius: var(--radius); border: 1px solid var(--border-color);">

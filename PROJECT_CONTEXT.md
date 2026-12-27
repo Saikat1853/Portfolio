@@ -194,3 +194,9 @@ Copper Ember primary buttons now override the generic cyan hover glow with coppe
 The Projects and Contact pages now load the Supabase CDN before the shared Supabase client/theme loader. This prevents an early `window.supabase` error that stopped Projects data loading and prevented theme application on those pages.
 
 Resolve these by inspecting the checked-out repository and, when authorized, the relevant provider dashboards. Do not put credentials or secrets in these documentation files.
+## Projects feature upgrade (2026-12-27)
+The public Projects page now fetches projects once and supports case-insensitive search across title, summary, tags, and content; newest/oldest sorting; persistent grid/list view selection; and reset/no-results states. Cards and the detail modal preserve repository links and add `live_demo_url` links when populated.
+
+The admin project form retains existing CRUD fields and currently-building progress, while adding a contenteditable write-up editor with basic formatting commands and media-library image insertion, separate repository/live-demo URL inputs, and HTTP(S) validation. Existing plain-text/HTML `content` values remain editable and render in the public modal.
+
+The repository includes the review-only migration `supabase/migrations/20261227000001_projects_live_demo.sql` to add nullable `projects.live_demo_url` with an HTTP(S) check. It has not been applied to production. Browser/Supabase CRUD verification remains a manual follow-up.

@@ -89,6 +89,21 @@
                 A showcase of web applications and hardware engineering builds.
             </p>
 
+            <div class="projects-controls" aria-label="Project browsing controls">
+                <label class="sr-only" for="project-search">Search projects</label>
+                <input id="project-search" class="admin-input" type="search" placeholder="Search projects...">
+                <label class="sr-only" for="project-sort">Sort projects</label>
+                <select id="project-sort" class="admin-input">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+                <div class="view-toggle" role="group" aria-label="Project view">
+                    <button type="button" id="projects-grid-view" class="view-toggle-btn is-active" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+                    <button type="button" id="projects-list-view" class="view-toggle-btn" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+                </div>
+                <button type="button" id="projects-reset" class="btn btn-secondary">Reset</button>
+            </div>
+
             <!-- Container for Multiple Ongoing Projects -->
             <div id="active-projects-container" style="display: none; margin-bottom: 2.5rem;">
                 <!-- Populated dynamically via JS -->

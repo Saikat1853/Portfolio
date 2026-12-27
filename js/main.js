@@ -90,9 +90,41 @@ async function loadProjects(projectsGrid) {
 
         if (error) throw error;
 
-        // Filter Ongoing vs Completed Projects
-        const activeProjects = (projects || []).filter(p => p.is_active_build === true);
-        const completedProjects = (projects || []).filter(p => !p.is_active_build);
+        const allProjects = projects || [];
+        const search = document.getElementById('project-search');
+        const sort = document.getElementById('project-sort');
+        const gridBtn = document.getElementById('projects-grid-view');
+        const listBtn = document.getElementById('projects-list-view');
+        const resetBtn = document.getElementById('projects-reset');
+        let view = localStorage.getItem('projects-view') || 'grid';
+        const projectSlug = value => String(value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const render = () => {
+            const query = (search?.value || '').trim().toLowerCase();
+            const filtered = allProjects.filter(p => [p.title, p.description, p.content, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
+            filtered.sort((a,b) => { const da = new Date(a.created_at || a.updated_at || 0), db = new Date(b.created_at || b.updated_at || 0); return (sort?.value === 'oldest' ? da-db : db-da); });
+            const activeProjects = filtered.filter(p => p.is_active_build === true);
+            const completedProjects = filtered.filter(p => !p.is_active_build);
+            projectsGrid.classList.toggle('list-view', view === 'list');
+            gridBtn?.classList.toggle('is-active', view === 'grid'); listBtn?.classList.toggle('is-active', view === 'list');
+            const activeContainer = document.getElementById('active-projects-container');
+            if (activeContainer) { activeContainer.innerHTML = activeProjects.map(proj => `<div class="active-project-card project-card" data-project-id="${proj.id}"><div><span class="tag"><i class="fa-solid fa-spinner fa-spin"></i> Currently Building</span><h3>${proj.title}</h3><p>${proj.description || ''}</p><div class="progress-bar-container"><div style="width:${proj.progress || 0}%"></div></div></div><strong>${proj.progress || 0}% Completed</strong></div>`).join(''); activeContainer.style.display = activeProjects.length ? 'block' : 'none'; }
+            if (!completedProjects.length) { projectsGrid.innerHTML = `<p style="text-align:center;color:var(--text-secondary);grid-column:1/-1;">${allProjects.length ? 'No matching projects found.' : 'No projects available yet.'}</p>`; }
+            else projectsGrid.innerHTML = completedProjects.map(project => { const image = (project.content || '').match(/<img[^>]+src=["']([^"']+)["']/i)?.[1]; const detailUrl = `article/?slug=${encodeURIComponent(projectSlug(project.title))}`; return `<article class="project-card" data-project-id="${project.id}">${image ? `<img class="project-card-image" src="${image}" alt="${project.title}" loading="lazy">` : ''}<div><h3>${project.title}</h3><p>${project.description || ''}</p><div class="tag-list">${(project.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}</div></div><div class="project-links">${project.repo_url ? `<a href="${project.repo_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i class="fab fa-github"></i> Repository</a>` : ''}${project.live_demo_url ? `<a href="${project.live_demo_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>` : ''}<a href="${detailUrl}" class="read-more-btn" onclick="event.stopPropagation();">View Details <i class="fa-solid fa-arrow-right"></i></a></div></article>`; }).join('');
+            attachProjectModalHandlers(allProjects);
+        };
+        const attachProjectModalHandlers = (items) => {
+            const modal = document.getElementById('project-modal'), modalBody = document.getElementById('modal-body');
+            // Card clicks open the dedicated slug URL; repository/demo links stop propagation.
+            document.querySelectorAll('.project-card').forEach(card => card.addEventListener('click', (event) => {
+                const project = items.find(item => String(item.id) === card.dataset.projectId);
+                if (project) { event.stopImmediatePropagation(); window.location.href = `article/?slug=${encodeURIComponent(projectSlug(project.title))}`; }
+            }));
+            document.querySelectorAll('.project-card').forEach(card => card.addEventListener('click', () => { const p = items.find(x => String(x.id) === card.dataset.projectId); if (!p || !modalBody) return; const content = p.content || p.description || 'No detailed writeup available.'; modalBody.innerHTML = `<article class="modal-article"><h2>${p.title}</h2><div class="tag-list modal-meta">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div><div class="article-content">${typeof marked !== 'undefined' ? marked.parse(content) : content}</div><div class="project-links">${p.repo_url ? `<a href="${p.repo_url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Repository</a>` : ''}${p.live_demo_url ? `<a href="${p.live_demo_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Live Demo</a>` : ''}</div></article>`; modal?.classList.add('show'); document.body.style.overflow='hidden'; }));
+            document.getElementById('close-modal')?.addEventListener('click', () => { modal?.classList.remove('show'); document.body.style.overflow='auto'; });
+            modal?.addEventListener('click', event => { if (event.target === modal) { modal.classList.remove('show'); document.body.style.overflow='auto'; } });
+        };
+        search?.addEventListener('input', render); sort?.addEventListener('change', render); gridBtn?.addEventListener('click', () => { view='grid'; localStorage.setItem('projects-view', view); render(); }); listBtn?.addEventListener('click', () => { view='list'; localStorage.setItem('projects-view', view); render(); }); resetBtn?.addEventListener('click', () => { if(search) search.value=''; if(sort) sort.value='newest'; view='grid'; localStorage.setItem('projects-view', view); render(); });
+        render(); return;
 
         // 1. RENDER MULTIPLE ONGOING PROJECTS
         const activeContainer = document.getElementById('active-projects-container');

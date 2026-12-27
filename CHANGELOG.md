@@ -144,3 +144,7 @@ For each meaningful change, add a dated entry with:
 - Any known limitation or follow-up.
 
 Do not record a task as completed unless it was implemented and verified.
+# 2026-12-27 — Projects browsing and editor upgrade
+- Added public Projects search, newest/oldest sorting, persistent grid/list view controls, reset, loading/empty/no-match states, and optional Live Demo links.
+- Upgraded the project editor with a contenteditable rich-text write-up area, basic formatting toolbar, media-library image insertion, URL validation, and separate Live Demo URL storage.
+- Added review-only `supabase/migrations/20261227000001_projects_live_demo.sql`; it has not been applied to production.
