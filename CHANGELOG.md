@@ -63,6 +63,51 @@ This file records progress reconstructed from ChatGPT discussions. Entries are n
 - Delayed `admin/js/app.js` initialization until administrator verification succeeds.
 - Added administrator verification after login and preserved the existing CRUD implementation and RLS model.
 
+## 2026-12-27 — Global public theme switcher
+- Added five centralized public theme token sets and a Supabase-backed public theme loader with Midnight Aurora fallback.
+- Added guarded admin Appearance controls for preview, cancel preview, and administrator-only activation.
+- Added an unapplied SQL migration for `site_theme_settings` with constrained theme IDs and administrator-only update policy.
+
+## 2026-12-27 — Global theme migration applied
+- User confirmed applying `site_theme_settings` in Supabase with explicit `anon`/`authenticated` grants, public SELECT RLS, and designated-administrator-only UPDATE RLS.
+- Synchronized the repository migration file with the applied SQL.
+
+## 2026-12-27 — Theme-aware navbar
+- Added theme-specific navbar surface and border tokens for all five public themes.
+- Updated the shared navbar to consume those tokens so its glass treatment changes with the active global theme.
+
+## 2026-12-27 — Public script-order fix
+- Corrected Projects and Contact script ordering so the Supabase SDK loads before `admin/js/supabase.js` and `js/theme.js`.
+- Restored Projects data loading and global theme initialization on both pages.
+
+## 2026-12-27 — Theme startup flash fix
+- Public pages now synchronously apply the last selected theme from a local cache before fetching Supabase, then reconcile with the authoritative active theme.
+- Admin activation records the selected theme in that cache so subsequent page visits start with the selected palette.
+
+## 2026-12-27 — Article script-order fix
+- Corrected the article page script order so Supabase initializes before the article loader and theme loader.
+- Restored article fetching and theme consistency on dedicated blog article pages.
+
+## 2026-12-27 — Monochrome Light and visitor mode preferences
+- Added the sixth `monochrome-light` theme and admin preview card.
+- Preserved Aurora Light as the universal light appearance for dark themes and paired Monochrome Light with Graphite Minimal in dark mode.
+- Stored visitor mode locally without changing the centrally published Supabase theme.
+- Updated the unapplied migration constraint to include `monochrome-light`; production migration remains pending approval.
+
+## 2026-12-27 — Global theme and mode conflict fix
+- Centralized effective-theme resolution so light mode always uses Aurora Light and dark mode uses the exact published Supabase theme.
+- Separated local visitor mode storage from the cached global theme and removed the previous dark-theme remapping behavior.
+
+## 2026-12-27 — Monochrome Light contrast refinement
+- Darkened the Monochrome Light background and replaced its cyan/violet atmosphere with neutral charcoal/grey gradients.
+
+## 2026-12-27 — Theme-aware primary buttons
+- Added per-theme primary button text contrast tokens.
+- Added charcoal/grey Monochrome Light button styling with white text and neutral grey hover effects for View Projects, Send Message, and shared primary actions.
+
+## 2026-12-27 — Copper Ember hover correction
+- Replaced the generic cyan hover glow on Copper Ember primary buttons with warm copper/amber gradients and shadows.
+
 ## 2026-12-25 — Domain and website updates
 - User reported domain synchronisation and website changes were live.
 - `saikatsarkar.com` was being used for the Hostinger business mailbox `hello@saikatsarkar.com`.

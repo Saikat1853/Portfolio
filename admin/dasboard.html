@@ -33,6 +33,7 @@
                 <button class="nav-item" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blogs</button>
                 <button class="nav-item" data-tab="media"><i class="fa-solid fa-images"></i> Media Library</button>
                 <button class="nav-item" data-tab="settings"><i class="fa-solid fa-sliders"></i> Backup & Settings</button>
+                <button class="nav-item" data-tab="appearance"><i class="fa-solid fa-palette"></i> Appearance</button>
             </nav>
             <button id="logout-btn" class="btn btn-secondary" style="margin-top: auto;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
         </aside>
@@ -80,6 +81,10 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <section id="tab-appearance" class="tab-content">
+                <div class="card"><h3>Public Theme</h3><p>Select the visual theme shown to every visitor.</p><p id="active-theme-label" class="theme-active-label">Loading active theme...</p><div id="theme-options" class="theme-options"></div><button id="cancel-theme-preview" class="btn btn-secondary" hidden>Cancel Preview</button></div>
             </section>
 
             <!-- TAB 2: ABOUT PAGE (CARDS, CERTIFICATES & SKILLS) -->

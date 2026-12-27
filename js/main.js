@@ -33,12 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggleBtn = document.getElementById('theme-toggle');
     if (themeToggleBtn) {
         const themeIcon = themeToggleBtn.querySelector('i');
-        const savedTheme = localStorage.getItem('theme');
+        const savedTheme = localStorage.getItem('public-theme-mode') || localStorage.getItem('theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
         if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            window.setPublicThemeMode?.('dark');
             document.documentElement.setAttribute('data-theme', 'dark');
             if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+        } else {
+            window.setPublicThemeMode?.('light');
+            localStorage.setItem('theme', 'light');
         }
 
         themeToggleBtn.addEventListener('click', () => {
@@ -46,10 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (currentTheme === 'dark') {
                 document.documentElement.removeAttribute('data-theme');
                 localStorage.setItem('theme', 'light');
+                window.setPublicThemeMode?.('light');
                 if (themeIcon) themeIcon.className = 'fa-regular fa-moon';
             } else {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 localStorage.setItem('theme', 'dark');
+                window.setPublicThemeMode?.('dark');
                 if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
             }
         });

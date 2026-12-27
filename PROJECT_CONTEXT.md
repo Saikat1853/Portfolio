@@ -173,4 +173,24 @@ The admin dashboard now uses `admin/js/auth.js` as an administrator guard. It ve
 
 Editor toolbar state is synchronized with the current selection, including bold, italic, underline, strike-through, bulleted and numbered lists. Fullscreen toggles its expand/compress icon and keeps the image insertion control visible. Clicking an inserted image offers width and left/center/right alignment controls; images remain responsive and resizable within the editor.
 
+Global public themes are defined through `data-public-theme` CSS tokens for Midnight Aurora, Aurora Light, Ocean Depths, Copper Ember, and Graphite Minimal. `js/theme.js` loads the active theme from `site_theme_settings` with Midnight Aurora fallback. The guarded admin dashboard includes Appearance preview/activation controls. The user confirmed that the `site_theme_settings` migration was applied in Supabase with explicit table grants, public SELECT policy, and designated-administrator-only UPDATE policy.
+
+Navbar glass backgrounds and borders now use theme-specific `--bg-nav` and `--nav-border` tokens, so the navbar changes with the globally active theme instead of retaining the indigo default.
+
+The public theme loader applies the last selected valid theme from `localStorage` synchronously before refreshing the authoritative Supabase value, eliminating the Midnight Aurora flash on subsequent visits. The cache is only a startup optimization; Supabase remains authoritative.
+
+The dedicated article page now loads the Supabase SDK before its client/theme scripts, preventing an early client initialization error that blocked article queries and theme loading.
+
+The theme system now includes `monochrome-light`. Visitor mode is stored locally and is independent from the globally published theme: light mode maps dark themes to Aurora Light, while dark mode restores the visitor's previously selected dark theme. Monochrome Light maps to Graphite Minimal in dark mode. The migration constraint has been updated locally; the production constraint still requires a separately approved migration.
+
+Theme conflict fix: `js/theme.js` now has the single theme registry and resolution function. It resolves exactly `displayMode === 'light' ? 'aurora-light' : globallyPublishedTheme`; the visitor mode is stored in `public-theme-mode`, while the cached Supabase value is stored separately as `public-active-theme`. Monochrome Light remains `monochrome-light` in dark mode. Legacy `theme` storage is only read as a compatibility fallback.
+
+Monochrome Light now uses darker neutral grey/charcoal tokens and neutral atmospheric gradients to remove the bluish cast.
+
+Primary action buttons now use per-theme contrast tokens. Monochrome Light uses white text on charcoal buttons with a grey hover treatment; the other themes use theme-specific dark text values selected for contrast against their accent gradients.
+
+Copper Ember primary buttons now override the generic cyan hover glow with copper/amber gradients, warm borders, and restrained amber shadows.
+
+The Projects and Contact pages now load the Supabase CDN before the shared Supabase client/theme loader. This prevents an early `window.supabase` error that stopped Projects data loading and prevented theme application on those pages.
+
 Resolve these by inspecting the checked-out repository and, when authorized, the relevant provider dashboards. Do not put credentials or secrets in these documentation files.
