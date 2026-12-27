@@ -1,7 +1,9 @@
 .admin-layout {
     display: flex;
     min-height: 100vh;
+    visibility: hidden;
 }
+.admin-ready .admin-layout { visibility: visible; }
 
 .sidebar {
     width: 260px;

@@ -58,6 +58,11 @@ This file records progress reconstructed from ChatGPT discussions. Entries are n
 - Added the existing GA4 tag to the article template and corrected dynamic robots behavior for valid published articles.
 - Browser-authenticated workflow, responsive visual checks, live Supabase policy verification, and real-time analytics verification remain manual checks.
 
+## 2026-12-27 — Admin authentication guard
+- Added a Supabase `getUser()` administrator guard with hidden dashboard loading state and redirect handling for signed-out, invalid, expired, refreshed, or unauthorized sessions.
+- Delayed `admin/js/app.js` initialization until administrator verification succeeds.
+- Added administrator verification after login and preserved the existing CRUD implementation and RLS model.
+
 ## 2026-12-25 — Domain and website updates
 - User reported domain synchronisation and website changes were live.
 - `saikatsarkar.com` was being used for the Hostinger business mailbox `hello@saikatsarkar.com`.

@@ -1,4 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    if (window.adminAuthReady) await window.adminAuthReady;
+    if (!window.adminAuthorized) return;
     let mediaList = [];
     let editingProjectId = null;
     let editingBlogId = null;

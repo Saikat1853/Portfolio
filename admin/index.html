@@ -98,11 +98,13 @@
                         errorEl.style.color = '#ef4444';
                         errorEl.textContent = error.message;
                     } else if (data.session) {
-                        errorEl.style.color = '#10b981';
-                        errorEl.textContent = 'Success! Redirecting...';
-                        setTimeout(() => {
-                            window.location.href = './dasboard.html';
-                        }, 1000);
+                        const { data: userData, error: userError } = await window.supabaseClient.auth.getUser();
+                        if (userError || userData.user?.id !== '82746e60-126d-4fd9-b89c-bb2f266c246a') {
+                            await window.supabaseClient.auth.signOut();
+                            throw new Error('This account is not authorized for the admin dashboard.');
+                        }
+                        errorEl.style.color = '#10b981'; errorEl.textContent = 'Success! Redirecting...';
+                        setTimeout(() => { window.location.href = './dasboard.html'; }, 500);
                     }
                 } catch (err) {
                     console.error('Unexpected JS error:', err);

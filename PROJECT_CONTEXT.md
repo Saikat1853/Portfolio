@@ -169,6 +169,8 @@ Admin destructive actions now share a red icon, border, hover, and confirmation-
 
 Phase 6 static verification completed for JavaScript syntax and Git whitespace. The article template now includes the existing GA4 tag and changes its initial noindex state to index/follow only after a published article loads; missing/unpublished results remain noindex.
 
+The admin dashboard now uses `admin/js/auth.js` as an administrator guard. It verifies a session with `getSession()`, validates the server-side user with `auth.getUser()`, compares the UUID to the designated administrator, hides the dashboard until verification succeeds, and redirects unauthorized/invalid sessions to `/admin/`. `app.js` waits for the guard promise before initializing CRUD functionality; the login page performs the same administrator check after password login.
+
 Editor toolbar state is synchronized with the current selection, including bold, italic, underline, strike-through, bulleted and numbered lists. Fullscreen toggles its expand/compress icon and keeps the image insertion control visible. Clicking an inserted image offers width and left/center/right alignment controls; images remain responsive and resizable within the editor.
 
 Resolve these by inspecting the checked-out repository and, when authorized, the relevant provider dashboards. Do not put credentials or secrets in these documentation files.
